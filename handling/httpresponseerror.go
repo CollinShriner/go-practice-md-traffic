@@ -10,7 +10,7 @@ type HttpResponseError struct {
 	Message    string
 }
 
-// error method that needs to exist to be inherit the error interface
+// Error function that needs to exist to be inherit the error interface
 func (httpResponseError *HttpResponseError) Error() string {
 	return fmt.Sprintf("%d Status: %s", httpResponseError.StatusCode, httpResponseError.Message)
 }

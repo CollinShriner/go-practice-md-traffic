@@ -50,7 +50,7 @@ func (loc Location) CalculateDistanceFrom(coordinates [2]float64) (float64, erro
 	return distance, nil
 }
 
-// Helper method to make radian conversion more readable
+// Helper function to make radian conversion more readable
 func toRadians(coordinate float64) float64 {
 	return coordinate * math.Pi / 180
 }

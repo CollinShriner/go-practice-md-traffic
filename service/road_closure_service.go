@@ -43,7 +43,7 @@ func (service *RoadClosureSerivce) FindClosestRoadClosure(longitude float64, lat
 		currentDistance, err := roadClosure.Location.CalculateDistanceFrom(passedCoordinates)
 
 		// While I don't like checking every iteration for an error on something that will only throw the first time,
-		// I wanted to keep the validation in the CalculateDistanceFrom method and this is more readable.
+		// I wanted to keep the validation in the CalculateDistanceFrom function and this is more readable.
 		// Also, from my research, these nil checks are cheap
 		if err != nil {
 			return closestRoadClosure, handling.BadRequestError(err.Error())
@@ -59,7 +59,7 @@ func (service *RoadClosureSerivce) FindClosestRoadClosure(longitude float64, lat
 	return closestRoadClosure, nil
 }
 
-// All this method does is make a request using the service's client to the dataset API
+// All this function does is make a request using the service's client to the dataset API
 func (service *RoadClosureSerivce) FindRoadClosures() ([]model.RoadClosure, error) {
 	var roadClosures []model.RoadClosure
 
