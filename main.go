@@ -11,6 +11,8 @@ import (
 )
 
 func main() {
+
+	// Handle object instantiation
 	client := &http.Client{
 		Timeout: 30 * time.Second,
 	}
@@ -19,10 +21,13 @@ func main() {
 
 	roadClosuerController := controller.NewRoadClosureController(&roadClosuerService)
 
+	// Configure HTTP server
 	router := gin.Default()
 
+	// Add error handling for clean error responses
 	router.Use(handling.GlobalErrorHandlerFunc())
 
+	// Add endpoints
 	router.GET("/roadclosures", roadClosuerController.GetAllRoadClosures)
 
 	router.GET("/roadclosures/closest", roadClosuerController.GetClosestRoadClosure)
